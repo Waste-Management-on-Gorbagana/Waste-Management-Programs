@@ -1,8 +1,22 @@
-# Sovereign
+# Sovereign Liquidity Protocol
 
-Sovereign is a liquidity protocol being developed for GORbagana. Its design
-lets an owner create a market for an existing token, with the Coordinator
-managing protocol interactions and the Engine handling pricing and settlement.
+Sovereign is a liquidity protocol being developed for GORbagana. It is designed
+to let an owner create a market for an existing token, so traders can buy and
+sell against that market.
+
+## How it fits together
+
+- **Coordinator** manages protocol and market interactions, including market
+  creation, trading requests and owner actions.
+- **Engine** handles market pricing, inventory and settlement.
+- **Dumpster verifier** is intended to check token eligibility for supported
+  creation paths.
+- **Master integration** is being developed as a separate fixture-based path
+  for game businesses; it is not a production-ready integration.
+
+The tested lifecycle covers market creation and inventory allocation, trading,
+fee claims, owner close and cleanup. Available routes depend on build features
+and configuration; this is not a promise that every design feature is ready.
 
 ## Status
 
@@ -10,33 +24,17 @@ managing protocol interactions and the Engine handling pricing and settlement.
 programs have not been verified on GORbagana or independently audited.
 
 An isolated validator has exercised the production-lifecycle routes through
-creation, trading, fee claims, closure and cleanup with a disposable
-transfer-fee token. Successful and rollback receipts were replayed natively;
-some System Program and token operations were modeled. This selected journey
-does not establish GORbagana compatibility or cover every token and market
-configuration.
+creation, allocation, trading, fee claims, closure and cleanup with a
+disposable transfer-fee token. Successful and rollback receipts were replayed
+natively; some System Program and token operations were modeled. The journey
+used a genesis protocol fixture and did not cover launcher or verifier
+registration or address lookup table setup. It does not establish GORbagana
+compatibility or cover every token and market configuration.
 
-## Reading the specification
-
-[PROTOCOL_SPEC.md](PROTOCOL_SPEC.md) is the frozen September 2026 V2 design and
-ABI baseline, not a description of everything currently available. It is
-preserved unchanged because implementation tests refer to it.
-
-Later development uses separately versioned, default-off production and
-fixture features. In particular:
-
-- The baseline describes launcher-proof eligibility. The newer test path also
-  supports explicit administrator selection and a denial gate.
-- The baseline describes a flat swap fee. A newer test path uses buy-side
-  inventory fee tiers and a separately configured sell fee.
-- The baseline describes irreversible creator-control renunciation. Renunciation,
-  permanent locking and ownership sales are deferred from beta; they should not
-  be presented as available features.
-- The lifecycle diagram in section 6 omits the direct Open-to-Closed transition.
-  The surrounding text permits closing an Open or Paused market.
-
-These are distinctions between versions and development plans, not permission
-to enable fixture features in production.
+Renunciation, permanent locking and ownership sales are deferred from beta.
+Test-fixture features are for development and must not be enabled for
+production. A controlled GORbagana deployment with disposable funds and
+further validation remain to be completed.
 
 ## Source layout
 
@@ -45,6 +43,10 @@ to enable fixture features in production.
 - `programs/dumpster-verifier/` — Dumpster eligibility verifier.
 - `crates/` — shared protocol types, arithmetic, runtime and verification code.
 
-See the [repository README](../README.md) for development commands. The
-specification describes intended behavior and release requirements; it is not
-an audit or a deployment guide.
+Some ABI tests require a local, unpublished `PROTOCOL_SPEC.md` in the
+`sovereign/` directory. A fresh public checkout does not include that file, so
+the full Sovereign test command requires it to be supplied locally. Do not
+commit it.
+
+See the [repository README](../README.md) for development commands and the
+overall project status.

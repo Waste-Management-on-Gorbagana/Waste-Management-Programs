@@ -25,9 +25,9 @@ funds and completing the remaining validation and operational readiness checks.
 
 ## Repository
 
-- [`master/`](master/) — Master program and its shared tool interface.
+- [`master/`](master/README.md) — Master program and its shared tool interface.
 - [`sovereign/`](sovereign/README.md) — Sovereign programs, supporting crates,
-  development status and specification notes.
+  development status and test prerequisites.
 
 Keep build artifacts and private keys out of the repository. Test-fixture
 features are for development and must not be enabled for production.
@@ -41,6 +41,8 @@ cargo test --manifest-path master\Cargo.toml --locked
 cargo test --manifest-path sovereign\Cargo.toml --workspace --locked
 ```
 
+The Sovereign workspace test command requires a local, unpublished
+`sovereign/PROTOCOL_SPEC.md`, which is not included in a fresh public checkout.
 These are general development tests, not a deployment certification. Building
 deployable programs also requires Solana tooling and configured program
 identities. Do not deploy development fixtures.
