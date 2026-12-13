@@ -1,0 +1,27 @@
+[package]
+name = "sovereign-approval-fixture"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+test-only = []
+no-entrypoint = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+sovereign-protocol-abi = { path = "../../crates/protocol-abi" }
+solana-account-info = "=2.3.0"
+solana-cpi = "=2.2.1"
+solana-program-entrypoint = "=2.3.0"
+solana-program-error = "=2.2.2"
+solana-pubkey = { version = "=2.4.0", default-features = false }
+solana-sha256-hasher = "=2.3.0"
+solana-sysvar = { version = "=2.3.0", features = ["bincode"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

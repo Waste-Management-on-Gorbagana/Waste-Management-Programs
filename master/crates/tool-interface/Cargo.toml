@@ -1,0 +1,15 @@
+[package]
+name = "wm-tool-interface"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+solana-account-info = "=2.3.0"
+solana-instruction = { version = ">=2.3.0, <=2.3.3", features = ["syscalls"] }
+solana-program-error = "=2.2.2"
+solana-pubkey = { version = "=2.4.0", features = ["curve25519"] }
+solana-sha256-hasher = { version = "=2.3.0", default-features = false }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

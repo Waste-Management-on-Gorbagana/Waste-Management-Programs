@@ -1,0 +1,61 @@
+[package]
+name = "sovereign-protocol-runtime"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[features]
+creation-sbf-fixture = []
+approval-sbf-fixture = ["creation-sbf-fixture"]
+mutable-display-metadata = []
+mutable-display-metadata-fixture = ["mutable-display-metadata"]
+metadata-independent = ["mutable-display-metadata"]
+metadata-independent-fixture = ["metadata-independent", "mutable-display-metadata-fixture"]
+admin-eligibility = ["metadata-independent"]
+admin-eligibility-fixture = ["admin-eligibility", "metadata-independent-fixture"]
+creation-eligibility = ["admin-eligibility", "dep:dumpster-graduation"]
+production-eligibility = ["creation-eligibility"]
+production-registry = ["production-eligibility"]
+production-admin-eligibility = ["production-registry"]
+production-creation = ["production-registry", "production-admin-eligibility"]
+production-lifecycle = ["production-creation"]
+creation-eligibility-fixture = ["creation-eligibility", "admin-eligibility-fixture"]
+eligibility-sbf-fixture = ["creation-eligibility-fixture", "creation-sbf-fixture"]
+eligibility-lifecycle-sbf-fixture = ["eligibility-sbf-fixture"]
+eligibility-management-sbf-fixture = ["eligibility-lifecycle-sbf-fixture"]
+owner-cleanup-sbf-fixture = ["eligibility-management-sbf-fixture"]
+business-cleanup-fixture = ["creation-sbf-fixture"]
+business-settlement-fixture = []
+creation-heap-trace = ["creation-sbf-fixture", "dep:solana-program"]
+swap-profile = ["dep:solana-program"]
+
+[dependencies]
+dumpster-graduation = { path = "../dumpster-graduation", optional = true }
+sovereign-engine-math = { path = "../engine-math" }
+sovereign-protocol-abi = { path = "../protocol-abi" }
+solana-account-info = "=2.3.0"
+solana-cpi = "=2.2.1"
+solana-instruction = "=2.3.3"
+solana-program-error = "=2.2.2"
+solana-program = { version = "=2.3.0", default-features = false, optional = true }
+solana-pubkey = { version = "=2.4.0", default-features = false }
+solana-sysvar = { version = "=2.3.0", features = ["bincode"] }
+solana-system-interface = { version = "=1.0.0", features = ["bincode"] }
+solana-program-pack = "=2.2.1"
+bincode = "=1.3.3"
+solana-loader-v3-interface = { version = "=3.0.0", features = ["serde"] }
+solana-sdk-ids = "=2.2.1"
+solana-sha256-hasher = "=2.3.0"
+spl-token-2022 = { version = "=8.0.1", features = ["no-entrypoint"] }
+spl-token-metadata-interface = "=0.7.0"
+spl-type-length-value = "=0.8.0"
+
+[dev-dependencies]
+base64 = "=0.22.1"
+sovereign-approval-fixture = { path = "../../programs/approval-fixture", features = ["test-only", "no-entrypoint"] }
+sovereign-dumpster-verifier = { path = "../../programs/dumpster-verifier", features = ["test-only", "no-entrypoint"] }
+solana-program-option = "=2.2.1"
+serde_json = "=1.0.151"
+
+[build-dependencies]
+solana-pubkey = { version = "=2.4.0", default-features = false }

@@ -1,0 +1,53 @@
+[package]
+name = "waste-management-master"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+members = ["crates/tool-interface"]
+default-members = ["."]
+resolver = "2"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+test-fixture = []
+business-fixture = ["test-fixture", "dep:mpl-token-metadata", "dep:borsh", "dep:solana-curve25519", "dep:spl-token-2022", "dep:spl-token-metadata-interface", "dep:solana-sha256-hasher", "dep:wm-tool-interface", "dep:sovereign-protocol-abi"]
+sovereign-fixture = ["business-fixture"]
+sovereign-cleanup-fixture = ["sovereign-fixture"]
+sovereign-settlement-fixture = ["sovereign-cleanup-fixture"]
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+sovereign-protocol-abi = { path = "../sovereign/crates/protocol-abi", optional = true }
+wm-tool-interface = { path = "crates/tool-interface", optional = true }
+solana-account-info = "=2.3.0"
+solana-program-entrypoint = "=2.3.0"
+solana-program-error = "=2.2.2"
+solana-program-option = "=2.2.1"
+solana-pubkey = { version = "=2.4.0", features = ["curve25519"] }
+solana-cpi = "=2.2.1"
+solana-instruction = "=2.3.0"
+solana-program-pack = "=2.2.1"
+solana-sdk-ids = "=2.2.1"
+solana-sysvar = { version = "=2.3.0", features = ["bincode"] }
+solana-system-interface = { version = "=1.0.0", features = ["bincode"] }
+spl-token = { version = "=8.0.0", features = ["no-entrypoint"] }
+mpl-token-metadata = { version = "=5.1.1", optional = true }
+borsh = { version = "=0.10.4", optional = true }
+solana-curve25519 = { version = "=2.3.13", optional = true }
+spl-token-2022 = { version = "=8.0.1", features = ["no-entrypoint"], optional = true }
+spl-token-metadata-interface = { version = "=0.7.0", optional = true }
+solana-sha256-hasher = { version = "=2.3.0", optional = true }
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

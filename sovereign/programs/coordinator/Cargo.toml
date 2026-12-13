@@ -1,0 +1,52 @@
+[package]
+name = "sovereign-coordinator-program"
+version = "0.1.0"
+edition = "2021"
+publish = false
+build = "../build.rs"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+production-registry = ["sovereign-protocol-runtime/production-registry"]
+production-admin-eligibility = [
+    "production-registry",
+    "sovereign-protocol-runtime/production-admin-eligibility",
+]
+production-creation = ["production-admin-eligibility", "sovereign-protocol-runtime/production-creation"]
+production-lifecycle = ["production-creation", "sovereign-protocol-runtime/production-lifecycle"]
+creation-sbf-fixture = ["sovereign-protocol-runtime/creation-sbf-fixture"]
+approval-sbf-fixture = ["creation-sbf-fixture", "sovereign-protocol-runtime/approval-sbf-fixture"]
+mutable-display-metadata-fixture = ["sovereign-protocol-runtime/mutable-display-metadata-fixture"]
+metadata-independent-fixture = ["sovereign-protocol-runtime/metadata-independent-fixture"]
+admin-eligibility-fixture = ["sovereign-protocol-runtime/admin-eligibility-fixture"]
+creation-eligibility-fixture = ["admin-eligibility-fixture", "sovereign-protocol-runtime/creation-eligibility-fixture"]
+eligibility-sbf-fixture = ["creation-eligibility-fixture", "creation-sbf-fixture", "sovereign-protocol-runtime/eligibility-sbf-fixture"]
+eligibility-lifecycle-sbf-fixture = ["eligibility-sbf-fixture", "sovereign-protocol-runtime/eligibility-lifecycle-sbf-fixture"]
+eligibility-management-sbf-fixture = ["eligibility-lifecycle-sbf-fixture", "sovereign-protocol-runtime/eligibility-management-sbf-fixture"]
+owner-cleanup-sbf-fixture = ["eligibility-management-sbf-fixture", "sovereign-protocol-runtime/owner-cleanup-sbf-fixture"]
+business-creation-fixture = ["creation-sbf-fixture", "dep:wm-tool-interface", "dep:solana-instruction", "dep:sovereign-protocol-abi"]
+business-cleanup-fixture = ["business-creation-fixture", "sovereign-protocol-runtime/business-cleanup-fixture"]
+business-settlement-fixture = ["business-cleanup-fixture", "sovereign-protocol-runtime/business-settlement-fixture"]
+creation-heap-trace = ["creation-sbf-fixture", "custom-heap", "dep:solana-program", "sovereign-protocol-runtime/creation-heap-trace"]
+no-entrypoint = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+wm-tool-interface = { path = "../../../master/crates/tool-interface", optional = true }
+solana-instruction = { version = "=2.3.3", optional = true }
+sovereign-protocol-abi = { path = "../../crates/protocol-abi", optional = true }
+sovereign-protocol-runtime = { path = "../../crates/protocol-runtime" }
+solana-account-info = "=2.3.0"
+solana-program-entrypoint = "=2.3.0"
+solana-program = { version = "=2.3.0", default-features = false, optional = true }
+solana-program-error = "=2.2.2"
+solana-pubkey = { version = "=2.4.0", default-features = false }
+
+[build-dependencies]
+solana-pubkey = { version = "=2.4.0", default-features = false }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
