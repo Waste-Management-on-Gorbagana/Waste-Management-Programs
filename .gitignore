@@ -5,3 +5,4 @@ node_modules/
 *.key
 *.pem
 *-keypair.json
+sovereign/PROTOCOL_SPEC.md
